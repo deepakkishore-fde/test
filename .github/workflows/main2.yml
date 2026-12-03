@@ -1,0 +1,27 @@
+name: My First Workflow
+
+on:
+  push:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show current location
+        run: pwd
+
+      - name: Show repository files
+        run: ls -la
+
+      - name: Check README exists
+        run: |
+          if [ -f README.md ]; then
+            echo "README.md exists"
+          else
+            echo "README.md is missing"
+            exit 1
+          fi
